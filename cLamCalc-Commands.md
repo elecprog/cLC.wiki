@@ -19,6 +19,9 @@ Here we will list the most important commands for the cLC:
 * `wlet` \<new global> `=` \<lambda expression>  
   -> Equivalent to `let` only reduces the expression to a weak head normal form.
 
+* \<LamCalc command> `--` \<comment>  
+  -> Everything after `--` is ignored.
+
 * `clear`  
   -> Clears the terminal.
 
