@@ -1,7 +1,6 @@
-Here we will list the most important commands for the cLC:
+The cLC supports a set of commands and has a syntax for lambda expressions, we will discuss both on this page.
 
-(for the more general syntax: visit [[this|LamCalc-syntax]] page)
-
+## Commands
 * \<lambda expression>  
   -> Full expansion is tried for the expression, if there's a result it will be shown.
 
@@ -30,3 +29,13 @@ Here we will list the most important commands for the cLC:
 
 * `exit`  
   -> Closes the cLC.
+
+## Syntax
+> **Note:**  
+> In the cLC one can use `\` as `λ`, both characters are threaten the same.
+
+### Variables
+In the cLC there are two types of variables, those that are bound by a lambda abstraction and those that were defined earlier (we'll refer to these as 'globals'). Free variables are *not* allowed inside of the cLC (do note that the underlying library - LamCalc - *does* support these) as disallowing these gives us guarantees about the expressions given.
+
+Variables in the cLC can be of arbitrary length and are separated by spaces. However they can't start with a `λ` or `\` nor contain spaces.
+### WIP
