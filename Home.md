@@ -8,7 +8,8 @@ Welcome to the LamCalc/cLC wiki!
 
 ```
 
-As LamCalc is stabilizing this wiki should begin documenting the functionality of the library and cLC
-(commandline LamCalc).
-
 A general overview of the cLC its syntax and commands can already be found [[here|cLamCalc-syntax-and-commands]].
+
+A general overview of the library itself [[here|Using-LamCalc-in-your-own-projects]].
+
+And finally, a short introduction to the lambda calculus [[here|Short-introduction-to-lambda-calculus]].
