@@ -36,7 +36,7 @@ Normal order reduction is when we try application left to right, when there aren
 
 When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until the formula stabilizes (ie. doesn't change any-more) or the maximum amount of reductions has been reached.
 
-This is implemented in LamCalc as `(LamTerm).Reduce()`.
+This is implemented in LamCalc as `(LamTerm).NorReduce()`.
 
 ### Weak head normal form
 A WHNF is when the entire formula is encapsulated inside of one lambda abstraction.
