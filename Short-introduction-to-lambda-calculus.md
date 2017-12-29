@@ -45,7 +45,7 @@ In LamCalc this becomes `(Term).WHNF()`
 ### Normal order reduction
 Normal order reduction is when we try application left to right, when there aren't any more expansions possible, we start to expand inside of lambda abstractions.
 
-When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until the formula stabilizes (ie. doesn't change any-more) or the maximum amount of reductions has been reached.
+When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until there are no reductions possible or the maximum amount of reductions has been reached.
 This always results in a beta normal form if one exists.
 
 This is implemented in LamCalc as `(Term).NorReduce()`, after the beta normal form is reached we also apply eta reduction to get a beta-eta normal form.
