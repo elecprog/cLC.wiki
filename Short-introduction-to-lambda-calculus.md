@@ -29,7 +29,7 @@ This is one extra reduction rule which isn't included inside of β-reduction. Wh
 This rule is also implemented inside of LamCalc.
 
 ## Normal forms and reduction order
-In this section we're only going to discuss the normal form and reduction strategy used in LamCalc.
+In this section we're only going to discuss the normal form and reduction strategies used in LamCalc.
 
 ### Normal order reduction
 Normal order reduction is when we try application left to right, when there aren't any more expansions possible, we start to expand inside of lambda abstractions.
@@ -37,6 +37,11 @@ Normal order reduction is when we try application left to right, when there aren
 When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until the formula stabilizes (ie. doesn't change any-more) or the maximum amount of reductions has been reached.
 
 This is implemented in LamCalc as `(Term).NorReduce()`.
+
+### Applicative order reduction
+Here we do (mostly) the opposite of normal order reduction, we first expand the expression being applied instead of doing the application to begin with.
+
+This is implemented in LamCalc as `(Term).AorReduce()`.
 
 ### Weak head normal form
 A WHNF is when the entire formula is encapsulated inside of one lambda abstraction.
