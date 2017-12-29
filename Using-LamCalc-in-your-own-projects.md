@@ -44,7 +44,12 @@ Returns the object as a string.
 
 - `Reduce() (Term, error)`
 
-Reduces the object using the fastest method available (currently `NorReduce()`).
+Reduces the object using the fastest method available (currently `AorReduce()`).
+
+
+- `AorReduce() (Term, error)`
+
+Reduces the object using applicative order reduction.
 
 
 - `NorReduce() (Term, error)`
