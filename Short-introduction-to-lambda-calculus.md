@@ -29,19 +29,11 @@ This is one extra reduction rule which isn't included inside of β-reduction. Wh
 This rule is also implemented inside of LamCalc.
 
 ## Normal forms and reduction order
-In this section we're only going to discuss the normal form and reduction strategies used in LamCalc.
+In this section we're only going to discuss the normal forms and reduction strategies used in LamCalc.
 
-### Normal order reduction
-Normal order reduction is when we try application left to right, when there aren't any more expansions possible, we start to expand inside of lambda abstractions.
-
-When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until the formula stabilizes (ie. doesn't change any-more) or the maximum amount of reductions has been reached.
-
-This is implemented in LamCalc as `(Term).NorReduce()`.
-
-### Applicative order reduction
-Here we do (mostly) the opposite of normal order reduction, we first expand the expression being applied instead of doing the application to begin with.
-
-This is implemented in LamCalc as `(Term).AorReduce()`.
+### Beta-eta normal form
+A lambda term is in beta-eta normal form if beta nor eta reduction is possible. When one of the reduction functions
+in LamCalc is successful the result will be a beta-eta normal form.
 
 ### Weak head normal form
 A WHNF is when the entire formula is encapsulated inside of one lambda abstraction.
@@ -49,3 +41,18 @@ A WHNF is when the entire formula is encapsulated inside of one lambda abstracti
 For a lambda abstraction this means doing nothing. When dealing with a lambda expression one applies the reverse of η-conversion.
 
 In LamCalc this becomes `(Term).WHNF()`
+
+### Normal order reduction
+Normal order reduction is when we try application left to right, when there aren't any more expansions possible, we start to expand inside of lambda abstractions.
+
+When you enter a formula in the cLC (and don't use `weak` or `wlet`) the formula is reduced using normal order until the formula stabilizes (ie. doesn't change any-more) or the maximum amount of reductions has been reached.
+This always results in a beta normal form if one exists.
+
+This is implemented in LamCalc as `(Term).NorReduce()`, after the beta normal form is reached we also apply eta reduction to get a beta-eta normal form.
+
+### Applicative order reduction
+Here we do (mostly) the opposite of normal order reduction, we first expand the expression being applied instead of doing the application to begin with.
+
+This is usually faster than normal order, however, unlike normal order, we do not always reach a beta normal form.
+
+This is implemented in LamCalc as `(Term).AorReduce()`, after the beta normal form is reached we also apply eta reduction to get a beta-eta normal form.
