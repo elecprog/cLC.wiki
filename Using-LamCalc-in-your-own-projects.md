@@ -3,33 +3,36 @@ This page gives an overview of the library.
 ## Data types
 LamCalc contains three datatypes and one interface to represent lambda terms:
 
-- `LamTerm` (interface) is implemented by all three data types.
-- `LamExpr` (`[]LamTerm`) represents a lambda expression.
-- `LamAbtr` (`[]LamTerm`) represents a lambda abstraction.
-- `LamVar` (`uint`) is the De Bruijn index of a (free) variable minus one.
+- `Term` (interface) is implemented by all three data types.
+- `Appl` (`[2]Term`) represents an application.
+- `Abst` (`[1]Term`) represents a lambda abstraction.
+- `Var` (`uint`) is the De Bruijn index of a (free) variable minus one.
 
-Thus as an example, the lambda term (λ*x*.(λ*y*.*y* *x*) *x*) *v* *w* becomes:
+Thus as an example, the lambda term (λ*x*.(λ*y*.*x*) *x*) *v* *w* becomes:
 
 ```
-LamExpr{
-    LamAbst{
-        LamVar(0),
-        LamAbst{
-            LamVar(0), LamVar(1),
+Appl{
+    Appl{
+        Abst{
+            Appl{
+                Abst{
+                    Var(1),
+                },
+                Var(0),
+            },
         },
-        LamVar(0),
+        Var(0),
     },
-    LamVar(0), LamVar(1),
+    Var(1),
 }
 ```
 
-As you can see this entire structure is a `LamTerm`.
+As you can see this entire structure is a `Term`.
 
 
+## Functions defined on `Term`s
 
-## Functions defined on `LamTerm`s
-
-- `Equivalent(LamTerm) bool`
+- `Equivalent(Term) bool`
 
 Checks if self and the parameter are syntactically equal.
 
@@ -39,25 +42,19 @@ Checks if self and the parameter are syntactically equal.
 Returns the object as a string.
 
 
-- `Simplify() LamTerm`
-
-Removes any unnecessary brackets from the object.
-
-
-- `Reduce() (LamTerm, error)`
+- `Reduce() (Term, error)`
 
 Reduces the object using the fastest method available (currently `NorReduce()`).
 
 
-- `NorReduce() (LamTerm, error)`
+- `NorReduce() (Term, error)`
 
 Reduces the object using normal order reduction.
 
 
-- `WHNF() LamAbst`
+- `WHNF() Abst`
 
 Transforms the object to a weak head normal form (usually by applying the inverse of η-reduction).
-
 
 
 ## Variables
