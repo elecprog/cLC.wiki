@@ -1,33 +1,25 @@
 This page gives an overview of the library.
 
-## Data types
-LamCalc contains three datatypes and one interface to represent lambda terms:
+All functions in this library work upon `LamCalc.Term`s which is an interface covering a few other datatypes.
+More detail is provided later on. However for most applications it's easier to use the serialization format instead
+of the internal representation.
 
-- `Term` (interface) is implemented by all three data types.
-- `Appl` (`[2]Term`) represents an application.
-- `Abst` (`[1]Term`) represents a lambda abstraction.
-- `Var` (`uint`) is the De Bruijn index of a (free) variable minus one.
+## Serialization
+The library has a serialization format to provide an easier way to start using the library (the internal representation
+is rather strict).
 
-Thus as an example, the lambda term (λ*x*.(λ*y*.*x*) *x*) *v* *w* becomes:
+It's basically De Bruijn index notation using `l` instead of `λ`. For example for the lambda expression (λ*x*.(λ*y*.*x*) *x*) *v* *w* you use: `(l(l2)1)1 2`.
 
-```
-Appl{
-    Appl{
-        Abst{
-            Appl{
-                Abst{
-                    Var(1),
-                },
-                Var(0),
-            },
-        },
-        Var(0),
-    },
-    Var(1),
-}
-```
+There are two functions defined for this format:
 
-As you can see this entire structure is a `Term`.
+- `Deserialize(string) (Term, error)`
+
+Turns the De Bruijn index notation into the internal representation.
+
+
+- `MustDeserialize(string) Term`
+
+Same as above but panics on error.
 
 
 ## Functions defined on `Term`s
@@ -40,6 +32,11 @@ Checks if self and the parameter are syntactically equal.
 - `String() string`
 
 Returns the object as a string.
+
+
+- `Serialize() string`
+
+Returns the object in the serialized format.
 
 
 - `Reduce() (Term, error)`
@@ -69,3 +66,35 @@ Transforms the object to a weak head normal form (usually by applying the invers
 Defines the maximum amount of reductions that are tried by the library before returning an error (useful when, for example, you try to expand the Y combinator).
 
 If set to a negative value it will keep on expanding indefinitely.
+
+
+## Data types
+If you need simple input of lambda expressions, look at the serialization format.
+
+LamCalc contains three datatypes and one interface to represent lambda terms:
+
+- `Term` (interface) is implemented by all three data types.
+- `Appl` (`[2]Term`) represents an application.
+- `Abst` (`[1]Term`) represents a lambda abstraction.
+- `Var` (`uint`) is the De Bruijn index of a (free) variable minus one.
+
+Thus as an example, the lambda term (λ*x*.(λ*y*.*x*) *x*) *v* *w* becomes:
+
+```
+Appl{
+    Appl{
+        Abst{
+            Appl{
+                Abst{
+                    Var(1),
+                },
+                Var(0),
+            },
+        },
+        Var(0),
+    },
+    Var(1),
+}
+```
+
+As you can see this entire structure is a `Term`.
