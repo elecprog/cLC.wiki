@@ -59,6 +59,16 @@ Reduces the object using normal order reduction.
 Transforms the object to a weak head normal form (usually by applying the inverse of η-reduction).
 
 
+- `EtaReduce() Term`
+
+If there is eta-reduction is possible returns the object after this reduction, else return the object itself.
+
+
+- (Only defined on `Abst`) `BetaReduce(sub Term) Term`
+
+Substitutes the locally bound variable of the Abst by `sub`.
+
+
 ## Variables
 
 - `var MaxReductions = 10000`
