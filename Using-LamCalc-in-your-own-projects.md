@@ -24,7 +24,7 @@ Same as above but panics on error.
 
 ## Functions defined on `Term`s
 
-- `Equivalent(Term) bool`
+- `AlphaEquivalent(Term) bool`
 
 Checks if self and the parameter are syntactically equal.
 
