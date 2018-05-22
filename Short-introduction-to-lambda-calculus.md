@@ -1,6 +1,6 @@
 The following tries to be a short introduction on lambda calculus, however the focus is mostly on the details which were important to its implementation in `lamcalc`, there is probably better literature available about this topic.
 
-This page is however *not* meant as a guide on how to use `lamcalc`, for that see [[the `lamcalc` interface|Using lamcalc in your own projects]].
+This page is however *not* meant as a guide on how to use `lamcalc`, for that see [[the lamcalc interface|Using lamcalc in your own projects]].
 
 ## Basic operations of the lambda calculus
 We do not provide the entire formal definition of the axioms nor the lambda calculus itself, however the text here should be able to give you a grasp for what is happening in the background of `lamcalc`.
