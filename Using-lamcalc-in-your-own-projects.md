@@ -81,7 +81,7 @@ If set to a negative value it will keep on expanding indefinitely.
 ## Data types
 If you need simple input of lambda expressions, look at the serialization format.
 
-lamcalc contains three datatypes and one interface to represent lambda terms:
+`lamcalc` contains three datatypes and one interface to represent lambda terms:
 
 - `Term` (interface) is implemented by all three data types.
 - `Appl` (`[2]Term`) represents an application.
