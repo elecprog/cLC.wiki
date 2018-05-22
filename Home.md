@@ -1,4 +1,4 @@
-Welcome to the lamcalc/cLC wiki!
+Welcome to the `lamcalc`/cLC wiki!
 
 ```
        _      ___
