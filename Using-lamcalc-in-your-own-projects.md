@@ -1,6 +1,6 @@
 This page gives an overview of the library.
 
-All functions in this library work upon `LamCalc.Term`s which is an interface covering a few other datatypes.
+All functions in this library work upon `lamcalc.Term`s which is an interface covering a few other datatypes.
 More detail is provided later on. However for most applications it's easier to use the serialization format instead
 of the internal representation.
 
@@ -81,7 +81,7 @@ If set to a negative value it will keep on expanding indefinitely.
 ## Data types
 If you need simple input of lambda expressions, look at the serialization format.
 
-LamCalc contains three datatypes and one interface to represent lambda terms:
+lamcalc contains three datatypes and one interface to represent lambda terms:
 
 - `Term` (interface) is implemented by all three data types.
 - `Appl` (`[2]Term`) represents an application.
