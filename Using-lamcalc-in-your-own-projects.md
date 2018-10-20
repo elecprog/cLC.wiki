@@ -5,10 +5,9 @@ More detail is provided later on. However for most applications it's easier to u
 of the internal representation.
 
 ## Serialization
-The library has a serialization format to provide an easier way to start using the library (the internal representation
-is rather strict).
+The library has a serialization format to provide an easier way to start using the library (the internal representation is rather strict).
 
-It's basically De Bruijn index notation using `l` instead of `λ`. For example for the lambda expression (λ*x*.(λ*y*.*x*) *x*) *v* *w* you use: `(l(l2)1)1 2`.
+It's basically De Bruijn index notation using `l` instead of `λ` and with free variables prefixed by `'`. For example for the lambda expression (λ*x*.(λ*y*.*x*) *x*) *v* *w* you use: `(l(l2)1)'v'w`.
 
 There are two functions defined for this format:
 
@@ -86,7 +85,8 @@ If you need simple input of lambda expressions, look at the serialization format
 - `Term` (interface) is implemented by all three data types.
 - `Appl` (`[2]Term`) represents an application.
 - `Abst` (`[1]Term`) represents a lambda abstraction.
-- `Var` (`uint`) is the De Bruijn index of a (free) variable minus one.
+- `Var` (`uint`) is the De Bruijn index of a variable minus one.
+- `Free` (`string`) is the name of a free variable.
 
 Thus as an example, the lambda term (λ*x*.(λ*y*.*x*) *x*) *v* *w* becomes:
 
@@ -101,9 +101,9 @@ Appl{
                 Var(0),
             },
         },
-        Var(0),
+        Free("v"),
     },
-    Var(1),
+    Free("w"),
 }
 ```
 
