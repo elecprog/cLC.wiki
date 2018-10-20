@@ -7,7 +7,7 @@ of the internal representation.
 ## Serialization
 The library has a serialization format to provide an easier way to start using the library (the internal representation is rather strict).
 
-It's basically De Bruijn index notation using `l` instead of `λ` and with free variables prefixed by `'`. For example for the lambda expression (λ*x*.(λ*y*.*x*) *x*) *v* *w* you use: `(l(l2)1)'v'w`.
+It's basically De Bruijn index notation using `l` instead of `λ` and with free variables prefixed by `'` and separated by a space or brackets. For example for the lambda expression (λ*x*.(λ*y*.*x*) *x*) *v* *w* you use: `(l(l2)1)'v 'w`.
 
 There are two functions defined for this format:
 
