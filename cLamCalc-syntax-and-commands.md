@@ -5,19 +5,19 @@ The cLC supports a set of commands and has a syntax for lambda expressions, we w
 > In the cLC one can use `\` as `λ`, both characters are threaten the same.
 
 ### Variables
-In the cLC there are two types of variables, those that are bound by a lambda abstraction and those that were defined earlier (we'll refer to these as 'globals'). Free variables are *not* allowed inside of the cLC (do note that the underlying library - `lamcalc` - *does* support these) as disallowing these gives us guarantees about the expressions given.
+In the cLC there are three types of variables, those that are bound by a lambda abstraction, those that are not bound by a lambda expression and were defined earlier (we'll refer to these as 'globals'), and variables that are free.
 
 Variables in the cLC can be of arbitrary length and are separated by spaces. However they can't start with a `λ` or `\` nor contain spaces.
 
 ### Lambda abstractions
 > **For people familiar with lambda calculus:**  
 > The syntax may seem similar to traditional lambda calculus notation, however the 'syntactic sugar'
-> where λ*x*.λ*y*.*y x* becomes λ*x y*.*y x* is *not* supported!
+> where λ*x*.λ*y*.*y x* can be written as λ*x y*.*y x* is *not* supported!
 >
 > Everything else is as usual: application is left associative, abstraction is right associative, *etc*.
 
 A lambda abstraction is defined by writing a `λ` (or `\`) followed by a valid variable, which will be bound
-by the abstraction, a full stop `.` and then the abstraction's body, consisting of global or bound variables
+by the abstraction, a full stop `.` and then the abstraction's body, consisting of global, free or bound variables
 and/or lambda abstractions eg. `λx.λy.x y`.
 
 Unlike abstraction application, which is left associative, the lambda abstraction itself is right
