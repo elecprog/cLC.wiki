@@ -2,7 +2,7 @@ The cLC supports a set of commands and has a syntax for lambda expressions, we w
 
 ## Syntax of lambda expressions
 > **Note:**  
-> In the cLC one can use `\` as `λ`, both characters are threaten the same.
+> In the cLC one can use `\` as `λ`, both characters are treated the same.
 
 ### Variables
 In the cLC there are three types of variables, those that are bound by a lambda abstraction, those that are not bound by a lambda expression and were defined earlier (we'll refer to these as 'globals'), and variables that are free.
